@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>İlgi Pusulası</title>
+<style>
+:root{--ink:#14213D;--paper:#EEF2F8;--surface:#FFFFFF;--mute:#56627A;--line:#C5CEDF;--pick:#FFC83D;--onpick:#14213D;--warn:#9A4A06;--warnbg:#FFF1DC}
+@media (prefers-color-scheme:dark){:root{--ink:#E9EEF8;--paper:#0E1524;--surface:#182238;--mute:#A3AEC6;--line:#35435F;--warn:#FFC98A;--warnbg:#3A2A12}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.45 ui-rounded,"SF Pro Rounded","Segoe UI Variable Text","Segoe UI",Roboto,"Noto Sans",system-ui,sans-serif}
+#app{max-width:560px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:18px 18px calc(20px + env(safe-area-inset-bottom))}
+h1{font-size:34px;line-height:1.1;margin:10px 0 6px;letter-spacing:-.01em}
+h2{font-size:21px;line-height:1.2;margin:30px 0 10px}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 12px}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+ul.plain{margin:14px 0 22px;padding:0;list-style:none}
+ul.plain li{padding:10px 0 10px 16px;border-left:4px solid var(--pick);margin-bottom:10px}
+ul.dots{margin:6px 0 12px;padding-left:20px}
+ul.dots li{margin-bottom:5px}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--pick);outline-offset:2px}
+.btn{display:block;width:100%;min-height:54px;padding:12px 16px;border-radius:14px;border:2px solid var(--ink);background:var(--surface);font-weight:600;text-align:left}
+.btn.go{background:var(--ink);color:var(--paper);text-align:center;font-size:18px}
+.btn.go:disabled{opacity:.35;cursor:default}
+.btn.sel,.btn[aria-pressed=true]{background:var(--pick);color:var(--onpick);border-color:var(--onpick)}
+.link{background:none;border:0;padding:12px 4px;color:var(--mute);font-size:15px;text-decoration:underline}
+.top{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mute)}
+.bar{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:4px}
+.ask{flex:1;display:flex;flex-direction:column;justify-content:center;padding:18px 0}
+.ask .q{font-size:15px;color:var(--mute);margin-bottom:8px}
+.ask .s{font-size:26px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+.ans{display:grid;gap:9px}
+.nt{min-height:46px;border-style:dashed;font-weight:500;font-size:15px;margin-bottom:6px}
+.nt::before{content:"";display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-radius:4px;vertical-align:-3px;margin-right:10px}
+.nt[aria-pressed=true]::before{background:var(--onpick);box-shadow:inset 0 0 0 3px var(--pick)}
+.or{text-align:center;color:var(--mute);font-size:14px;margin:2px 0}
+.pair .btn{min-height:96px;font-size:20px;line-height:1.25}
+.chips{display:grid;gap:9px;margin:12px 0 18px}
+.chips.two{grid-template-columns:1fr 1fr}
+.chips .btn span{display:block;font-weight:400;font-size:14px;color:var(--mute);margin-top:2px}
+.chips .btn[aria-pressed=true] span{color:var(--onpick)}
+textarea,input[type=text]{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:12px}
+textarea{min-height:84px;resize:vertical}
+details.adult{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+details.adult summary{cursor:pointer;color:var(--mute);font-size:15px;padding:6px 0}
+details.adult div{font-size:15px;padding:6px 0}
+.hero svg{width:56px;height:56px;display:block}
+.lede{font-size:20px;line-height:1.3}
+.grow{flex:1}
+.note{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px}
+.hex{width:100%;max-width:430px;display:block;margin:8px auto 0}
+.hex .g{fill:none;stroke:var(--line);stroke-width:1}
+.hex .avg{fill:none;stroke:var(--mute);stroke-width:1.5;stroke-dasharray:4 4}
+.hex .shape{fill:var(--pick);fill-opacity:.5;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.hex text{font-size:12px;fill:var(--mute)}
+.hex text.ld{fill:var(--ink);font-weight:700}
+.lead{background:var(--surface);border-left:8px solid var(--c);border-radius:4px 14px 14px 4px;padding:14px 16px;margin:0 0 14px}
+.lead h3{font-size:20px}
+.tag{display:inline-block;font-size:13px;border:1.5px solid currentColor;border-radius:99px;padding:2px 10px;margin:4px 0 10px}
+.tag.no{color:var(--mute)}
+.lead dl{margin:8px 0 0}
+.lead dt{font-weight:700;font-size:15px;margin-top:10px}
+.lead dd{margin:2px 0 0;font-size:15px}
+.row{margin:0 0 16px}
+.row .n{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.row .n span{font-weight:400;color:var(--mute);font-size:14px;white-space:nowrap}
+.track{position:relative;height:14px;background:var(--line);border-radius:7px;margin:6px 0 4px}
+.track i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:var(--c)}
+.track b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;word-break:break-all;background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}
+.acts{display:grid;gap:10px;margin:14px 0}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:99px;font-size:15px;z-index:9}
+@media (prefers-reduced-motion:no-preference){.btn{transition:background-color .12s}.bar i{transition:width .2s}}
+@media print{
+ :root{--ink:#000;--paper:#fff;--surface:#fff;--mute:#333;--line:#bbb}
+ body{font-size:11.5pt}
+ #app{max-width:none;padding:0;display:block}
+ .noprint{display:none!important}
+ h2{margin-top:18pt;break-after:avoid}
+ .lead,.row,table{break-inside:avoid}
+ .lead{border:1px solid #999;border-left:8px solid var(--c)}
+ .hex{max-width:320px}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<noscript><p style="padding:20px">Bu sayfanın çalışması için tarayıcıda JavaScript açık olmalıdır.</p></noscript>
+<script id="data" type="application/json">
+{"v":2,
+"labels":["Hiç istemem","Pek istemem","Fark etmez","İsterim","Çok isterim"],
+"areas":[
+{"id":"R","name":"Teknik, el işi ve doğa","l":["Teknik","ve doğa"],"color":"#C2513A",
+"desc":"Elleriyle bir şeyler yapmayı, tamir etmeyi, makinelerle, doğayla ya da sporla uğraşmayı sevenlerin alanı.",
+"fields":"Mühendislik ve teknik meslekler, zanaat ve üretim, tarım, hayvancılık ve veterinerlik, spor",
+"subs":[["Teknik ve yapım","makine, elektrik-elektronik ve inşaat mühendisliği; mekatronik, otomotiv ve elektrik teknisyenliği; marangozluk"],["Doğa ve hayvanlar","veteriner hekimlik, ziraat ve orman mühendisliği, biyoloji, peyzaj, çiftçilik"],["Spor ve açık hava","sporculuk, antrenörlük, beden eğitimi öğretmenliği, doğa rehberliği"]],
+"items":[["Tahta veya kartondan bir şey yapmak.",0],["Hayvanlara bakmak ve onları beslemek.",1],["Bir spor takımında oynamak veya antrenman yapmak.",2],["Bozulan bir eşyayı tamir etmeyi denemek.",0],["Bahçede bitki yetiştirmek.",1],["Parçaları birleştirip robot veya maket yapmak.",0],["Kamp yapmak veya doğa yürüyüşüne çıkmak.",2],["Elektrik devresi kurup bir lambayı yakmak.",0]],
+"pairs":["Bir atölyede mobilya yapmak","Bir arabayı tamir etmek","Bir çiftlikte hayvanlarla çalışmak","Kepçe gibi bir iş makinesi kullanmak","Bir spor takımıyla antrenman yapmak"],
+"try":["Bir maket ya da ahşap işi kiti yapın.","Bozuk bir oyuncağı ya da bisikleti birlikte onarın.","Bir ustanın atölyesini, bir çiftliği ya da veteriner kliniğini ziyaret edin."]},
+{"id":"I","name":"Araştırma ve bilim","l":["Araştırma","ve bilim"],"color":"#2B6CB8",
+"desc":"Merak eden, deney yapan, bilmece çözen, bir şeyin nedenini bulmayı sevenlerin alanı.",
+"fields":"Fen bilimleri, tıp ve sağlık bilimleri, matematik, bilişim ve yazılım, araştırma",
+"subs":[["Fen bilimi","fizik, kimya, biyoloji, astronomi, eczacılık, tıp araştırmaları"],["Mantık ve araştırma","matematik, istatistik, bilimsel araştırmacılık, adli bilimler, ekonomi"],["Bilgisayar ve kodlama","yazılım ve bilgisayar mühendisliği, oyun programlama, siber güvenlik, yapay zekâ"]],
+"items":[["Deney yapıp ne olacağını görmek.",0],["Bulmaca, zekâ oyunu veya sayı problemi çözmek.",1],["Bilgisayarda kod yazarak oyun veya program yapmak.",2],["Teleskopla gezegenleri ve yıldızları incelemek.",0],["Bir olayın nedenini bulmak için ipuçlarını incelemek.",1],["İnsan vücudunun nasıl çalıştığını öğrenmek.",0],["Bilgisayar veya telefondaki bir sorunu çözmek.",2],["Merak ettiğim bir sorunun cevabını araştırmak.",1]],
+"pairs":["Laboratuvarda deney yapmak","Bir bilgisayar oyunu programlamak","Gözlemevinde yıldızları incelemek","Bir hastalığın nedenini araştırmak","Bir olayı ipuçlarından çözmek"],
+"try":["Evde basit bir fen deneyi yapıp sonucunu not edin.","Scratch ya da Code.org ile küçük bir oyun kodlayın.","Bir bilim merkezini ya da gözlemevini gezin."]},
+{"id":"A","name":"Sanat ve tasarım","l":["Sanat","ve tasarım"],"color":"#8A4DB5",
+"desc":"Çizmeyi, tasarlamayı, müziği, sahneyi ya da yazmayı seven; fikirlerini kendi tarzıyla anlatanların alanı.",
+"fields":"Görsel sanatlar ve tasarım, mimarlık, medya ve iletişim, müzik ve sahne sanatları, dil ve edebiyat",
+"subs":[["Görsel sanat ve tasarım","grafik tasarım, mimarlık, iç mimarlık, moda tasarımı, endüstriyel tasarım, resim"],["Dijital medya","animasyon, oyun tasarımı, video kurgu, sinema-televizyon, dijital içerik üretimi"],["Müzik ve sahne","müzisyenlik, oyunculuk, dans, müzik öğretmenliği, ses ve sahne teknikleri"],["Yazı ve dil","yazarlık, gazetecilik, çevirmenlik, editörlük, yabancı dil öğretmenliği"]],
+"items":[["Resim veya karikatür çizmek.",0],["Şarkı söylemek veya bir çalgı çalmak.",2],["Video çekip düzenlemek.",1],["Hikâye veya şiir yazmak.",3],["Afiş, kıyafet veya oda tasarlamak.",0],["Dans etmek veya tiyatroda rol almak.",2],["Bilgisayarda animasyon veya oyun karakteri tasarlamak.",1],["Yabancı bir dil öğrenip o dilde konuşmak.",3]],
+"pairs":["Bir çizgi film için karakter çizmek","Bir filmde rol almak","Bir şarkı besteleyip çalmak","Bir dergi için yazı yazmak","Yeni bir kıyafet tasarlamak"],
+"try":["Kısa bir video çekip telefonda düzenleyin.","Bir afiş ya da karakter çizin; ücretsiz bir çizim uygulaması deneyin.","Okuldaki müzik, tiyatro ya da resim kulübüne katılın."]},
+{"id":"S","name":"İnsanlara yardım ve öğretme","l":["Yardım","ve öğretme"],"color":"#1C8769",
+"desc":"İnsanlarla ilgilenmeyi, öğretmeyi, bakmayı ve destek olmayı sevenlerin alanı.",
+"fields":"Eğitim, sağlık ve bakım, psikoloji ve danışmanlık, sosyal hizmetler",
+"subs":[["Öğretme","sınıf ve branş öğretmenliği, okul öncesi öğretmenliği, antrenörlük, eğitmenlik"],["Sağlık ve bakım","hekimlik, hemşirelik, diş hekimliği, fizyoterapi, veteriner hekimlik, acil tıp teknisyenliği"],["Destek ve koruma","psikolojik danışmanlık, psikoloji, sosyal hizmet, itfaiyecilik, arama-kurtarma"]],
+"items":[["Bir arkadaşıma anlamadığı konuyu anlatmak.",0],["Hasta veya yaşlı birine bakmak, yardım etmek.",1],["Üzgün bir arkadaşımla konuşup onu dinlemek.",2],["Küçük çocuklara oyun veya ders öğretmek.",0],["İlk yardım öğrenip yaralı birine yardım etmek.",1],["Arkadaşlarıma bir sporu veya oyunu öğretmek.",0],["Hasta insanları veya hayvanları tedavi etmek.",1],["Tehlikedeki insanları kurtarmak.",2]],
+"pairs":["Bir sınıfa ders anlatmak","Hastanede hastalara bakmak","Küçük çocuklarla ilgilenmek","Bir takıma antrenörlük yapmak","Sorunu olan birine yol göstermek"],
+"try":["Küçük bir kardeşe ya da arkadaşa bir konuyu öğretin.","Okulda ya da çevrenizde bir ilk yardım tanıtım eğitimine katılın.","Bir yardım kampanyasında ya da hayvan barınağında gönüllü olun."]},
+{"id":"E","name":"Liderlik ve girişim","l":["Liderlik","ve girişim"],"color":"#C98A12",
+"desc":"Öne çıkmayı, ikna etmeyi, bir işi başlatıp yürütmeyi ve satmayı sevenlerin alanı.",
+"fields":"İşletme ve girişimcilik, pazarlama ve satış, hukuk, yönetim, turizm ve organizasyon",
+"subs":[["Liderlik","yöneticilik, proje yönetimi, etkinlik ve turizm organizasyonu, kamu yönetimi"],["Satış ve girişim","girişimcilik, pazarlama, satış, ticaret, işletmecilik"],["İkna ve savunma","avukatlık, halkla ilişkiler, diplomasi, sunuculuk, siyaset"]],
+"items":[["Takım kaptanı veya sınıf başkanı olmak.",0],["Bir ürünü tanıtıp satmaya çalışmak.",1],["Arkadaşlarımı bir fikrime ikna etmek.",2],["Bir grupta son kararı veren kişi olmak.",0],["Kendi küçük işimi kurup para kazanmak.",1],["Sınıf için bir gezi veya kutlama düzenlemek.",0],["Pazarlık edip iyi bir anlaşma yapmak.",1],["Bir tartışmada kendi görüşümü savunmak.",2]],
+"pairs":["Kendi dükkânını işletmek","Bir ekibi yönetmek","Yeni bir ürünü müşterilere tanıtmak","Mahkemede birini savunmak","Bir turnuva veya festival düzenlemek"],
+"try":["Okulda bir etkinlik ya da turnuva düzenleyin.","Bir kermeste ya da pazarda bir şey satmayı deneyin.","Sınıf başkanlığına ya da kulüp temsilciliğine aday olun."]},
+{"id":"C","name":"Düzen, plan ve veri","l":["Düzen","ve veri"],"color":"#55647A",
+"desc":"Düzenlemeyi, planlamayı, saymayı, kontrol etmeyi ve işleri eksiksiz yapmayı sevenlerin alanı.",
+"fields":"Muhasebe ve finans, veri ve istatistik, lojistik ve planlama, kalite ve denetim, bilgi ve belge yönetimi",
+"subs":[["Düzen ve planlama","lojistik ve planlama, kütüphanecilik, büro yönetimi, arşivcilik"],["Sayı ve veri","muhasebe, finans ve bankacılık, veri analizi, istatistik, aktüerya"],["Dikkat ve kontrol","kalite kontrol, denetim, laboratuvar teknisyenliği, hava trafik kontrolörlüğü"]],
+"items":[["Bilgileri tabloya veya listeye yazıp düzenlemek.",0],["Harçlığımın hesabını düzenli tutmak.",1],["Bir tarifi veya talimatı adım adım uygulamak.",2],["Kitapları veya eşyaları türlerine göre sıralamak.",0],["Bir şeyleri sayıp ölçmek ve sonuçları yazmak.",1],["Haftalık plan veya program hazırlamak.",0],["Bir anket yapıp sonuçları grafikle göstermek.",1],["Bir yazıdaki veya hesaptaki hataları bulmak.",2]],
+"pairs":["Bir mağazanın hesaplarını tutmak","Kütüphanede kitapları düzenlemek","Bir yolculuğun planını hazırlamak","Ürünlerin hatasız olduğunu kontrol etmek","Sayılardan tablo ve grafik hazırlamak"],
+"try":["Bir ay boyunca harçlık defteri tutun.","Bir gezinin planını, listesini ve bütçesini hazırlayın.","Bir koleksiyonu ya da kitaplığı düzenleyip listesini çıkarın."]}
+],
+"combos":{
+"RI":["Mühendislik, teknoloji ve uygulamalı bilim","makine, elektrik-elektronik, mekatronik, yazılım-donanım, laboratuvar, yenilenebilir enerji"],
+"RA":["Tasarım ve üretim","mimarlık, endüstriyel tasarım, iç mimarlık, dijital üretim, el sanatları"],
+"RS":["Uygulamalı sağlık, spor ve hizmet","fizyoterapi, acil yardım, antrenörlük, veteriner hekimlik, iş sağlığı ve güvenliği"],
+"RE":["Teknik işletme ve proje yürütme","teknik satış, şantiye ve üretim yönetimi, lojistik, kendi atölyesini kurmak"],
+"RC":["Üretim, bakım ve kalite","bakım-onarım, üretim planlama, ulaştırma, kalite kontrol, teknik çizim"],
+"IA":["Bilim ile tasarımın buluştuğu alanlar","oyun geliştirme, mimarlık, kullanıcı deneyimi tasarımı, veri görselleştirme, bilim iletişimi"],
+"IS":["Sağlık, eğitim ve insan bilimleri","tıp ve sağlık bilimleri, psikoloji, fen ve matematik öğretmenliği, beslenme, çevre eğitimi"],
+"IE":["Analiz, strateji ve yenilik","ürün geliştirme, teknoloji girişimciliği, iş analizi, danışmanlık, ekonomi"],
+"IC":["Veri, bilişim ve hassas analiz","yazılım, siber güvenlik, veri bilimi, istatistik, finans analizi, laboratuvar"],
+"AS":["Yaratıcı iletişim ve insan odaklı çalışma","sanat ve dil öğretmenliği, iletişim, kültür-sanat, içerik üretimi, drama ve müzik eğitimi"],
+"AE":["Medya, tanıtım ve yaratıcı girişim","reklam, pazarlama, etkinlik, moda, medya, yaratıcı işletmeler"],
+"AC":["Düzenli tasarım ve yayıncılık","grafik tasarım, teknik çizim, dijital yayın, editörlük, arşiv ve müzecilik"],
+"SE":["İnsan odaklı liderlik","eğitim yönetimi, insan kaynakları, turizm, sosyal girişim, takım yönetimi"],
+"SC":["Güvenilir destek ve kamu hizmeti","sağlık yönetimi, kütüphanecilik, eğitim desteği, müşteri ve kamu hizmetleri"],
+"EC":["İşletme, ekonomi ve organizasyon","işletme, ticaret, muhasebe-finans, proje planlama, lojistik"]},
+"meb":[["Bilim","Deney yapmak, doğanın ve evrenin nasıl işlediğini anlamak","I"],["Doğa ve ekosistem","Hayvanlar, bitkiler, çevreyi korumak","RI"],["Sosyal etki","İnsanlara yardım etmek, toplumdaki sorunlara çözüm bulmak","SE"],["Kültür, toplum ve inanç","Tarih, farklı kültürler, insanların nasıl yaşadığı ve neye inandığı","SA"],["Sanat","Resim, müzik, tiyatro, tasarım","A"],["Spor","Spor yapmak, antrenörlük, hareket","RS"],["Sağlık","İnsanları ve hayvanları iyileştirmek, sağlıklı yaşam","SI"],["Teknoloji ve mühendislik","Makineler, robotlar, bir şeyler icat edip yapmak","RI"],["Veri bilimi","Sayılardan ve bilgilerden anlam çıkarmak, grafikler","CI"],["Dijital iletişim","Video, sosyal medya, internet için içerik hazırlamak","AE"]],
+"subjects":["Türkçe","Matematik","Fen Bilimleri","Sosyal Bilgiler","İngilizce","Görsel Sanatlar","Müzik","Beden Eğitimi","Teknoloji ve Tasarım","Bilişim ve Kodlama","Din Kültürü","Başka bir ders"],
+"pp":[[0,0],[9,1],[14,0],[1,1],[7,0],[13,1],[2,0],[8,1],[10,0],[3,1],[6,0],[11,1],[4,0],[5,1],[12,0]],
+"talk":["Hangi sonuç seni en iyi anlatıyor? Neden?","Hangi sonuç seni şaşırttı?","Buradaki işlerden hangisini asla yapmak istemezdin? Neden?","Kimse ne yapacağını söylemediğinde ne yaparsın?","Öne çıkan alanlardan hangi üç mesleği yakından tanımak istersin?","Ailenin beklentisi ile senin merakın farklıysa bunu nasıl konuşabiliriz?","Önümüzdeki üç ayda hangi iki şeyi gerçekten deneyeceksin?"],
+"limits":["Bu sonuç bugünkü ilgilerin fotoğrafıdır; bir meslek ya da okul kararı değildir.","12 yaşında ilgiler sık değişir. 2–4 hafta sonra tekrar yap; iki seferde de önde kalan alanlara daha çok güvenebilirsin.","Puanlar zekâyı, yeteneği ya da okul başarısını ölçmez.","Düşük çıkan alanlar kapanmış değildir; belki henüz denemedin.","Bu anket evde hazırlanmış bir keşif aracıdır; bilimsel olarak sınanmış bir test değildir. Okul rehber öğretmeniyle konuşmak iyi bir sonraki adımdır."]}
+</script>
+<script>
+(function(){
+'use strict';
+var D=JSON.parse(document.getElementById('data').textContent),A=D.areas,L=D.labels,app=document.getElementById('app');
+var PAIRS=[],a,b;for(a=0;a<6;a++)for(b=a+1;b<6;b++)PAIRS.push([a,b]);
+var KEY='ilgi-pusulasi-v2',EPOCH=Date.UTC(2026,0,1),busy=0,t0=0;
+function sum(x){return x.reduce(function(p,q){return p+q},0)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function shuf(x){x=x.slice();for(var i=x.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=x[i];x[i]=x[j];x[j]=t}return x}
+function today(){var d=new Date();return Math.max(0,Math.min(4095,Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-EPOCH)/864e5)))}
+function fmt(n){var d=new Date(EPOCH+n*864e5),p=function(v){return(v<10?'0':'')+v};return p(d.getUTCDate())+'.'+p(d.getUTCMonth()+1)+'.'+d.getUTCFullYear()}
+function order(){var per=A.map(function(){return shuf([0,1,2,3,4,5,6,7])}),out=[],last=-1,k,r;for(k=0;k<8;k++){do{r=shuf([0,1,2,3,4,5])}while(r[0]===last);r.forEach(function(ai){out.push(ai*8+per[ai][k])});last=r[5]}return out}
+function fresh(){return{step:'home',ord:order(),i:0,r:Array(48).fill(0),nt:Array(48).fill(0),ms:Array(48).fill(0),po:shuf(PAIRS.map(function(_,i){return i})),pf:PAIRS.map(function(){return Math.random()<.5?1:0}),pi:0,p:Array(15).fill(-1),meb:[],sub:[],free:'',date:today(),fast:0,pr:0,prev:'',view:0}}
+function save(){try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{var s=JSON.parse(sessionStorage.getItem(KEY));return s&&s.r&&s.r.length===48?s:null}catch(e){return null}}
+
+/* result code: everything needed to rebuild the report, no personal text */
+function pack(x){var bits=[],i,w=function(v,n){for(var k=n-1;k>=0;k--)bits.push(v>>k&1)};
+ w(2,4);w(x.date,12);x.r.forEach(function(v){w(v-1,3)});x.nt.forEach(function(v){w(v?1:0,1)});
+ PAIRS.forEach(function(pr,k){w(x.p[k]===pr[1]?1:0,1)});
+ for(i=0;i<10;i++)w(x.meb.indexOf(i)>=0?1:0,1);for(i=0;i<12;i++)w(x.sub.indexOf(i)>=0?1:0,1);w(x.fast?1:0,1);
+ while(bits.length%8)bits.push(0);
+ var by=[];for(i=0;i<bits.length;i+=8)by.push(parseInt(bits.slice(i,i+8).join(''),2));
+ by.push(by.reduce(function(p,q){return(p*31+q)&255},7));
+ return btoa(String.fromCharCode.apply(null,by)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unpack(code){try{
+ code=String(code).trim().replace(/^.*#r=/,'').replace(/-/g,'+').replace(/_/g,'/');while(code.length%4)code+='=';
+ var raw=atob(code),by=[],i;for(i=0;i<raw.length;i++)by.push(raw.charCodeAt(i));
+ if(by.length!==32)return null;var ck=by.pop();if(by.reduce(function(p,q){return(p*31+q)&255},7)!==ck)return null;
+ var bits=[];by.forEach(function(v){for(var k=7;k>=0;k--)bits.push(v>>k&1)});
+ var pos=0,rd=function(n){var v=0;while(n--)v=v<<1|bits[pos++];return v};
+ if(rd(4)!==2)return null;
+ var x={date:rd(12),r:[],nt:[],p:[],meb:[],sub:[]};
+ for(i=0;i<48;i++){var v=rd(3)+1;if(v>5)return null;x.r.push(v)}
+ for(i=0;i<48;i++)x.nt.push(rd(1));
+ PAIRS.forEach(function(pr){x.p.push(pr[rd(1)])});
+ for(i=0;i<10;i++)if(rd(1))x.meb.push(i);for(i=0;i<12;i++)if(rd(1))x.sub.push(i);x.fast=rd(1);
+ return x}catch(e){return null}}
+
+function compute(x){
+ var sums=A.map(function(_,ai){return sum(x.r.slice(ai*8,ai*8+8))}),mean=sum(sums)/6;
+ var ord=[0,1,2,3,4,5].sort(function(i,j){return sums[j]-sums[i]||i-j}),top=sums[ord[0]];
+ var lead=ord.filter(function(i){return top-sums[i]<=5}),flat=lead.length>=4;
+ var wins=A.map(function(_,ai){return x.p.filter(function(v){return v===ai}).length});
+ var untried=A.map(function(_,ai){return sum(x.nt.slice(ai*8,ai*8+8))});
+ var subs=A.map(function(ar,ai){var m=ar.subs.map(function(){return[0,0]});ar.items.forEach(function(it,k){m[it[1]][0]+=x.r[ai*8+k];m[it[1]][1]++});
+  var list=m.map(function(v,si){return{si:si,m:v[0]/v[1]}}).sort(function(p,q){return q.m-p.m||p.si-q.si});
+  return{list:list,focus:list[0].m-list[list.length-1].m>=1&&list[0].m>=3.5?list[0].si:-1}});
+ var cnt=[0,0,0,0,0];x.r.forEach(function(v){cnt[v-1]++});
+ var warn=[];if(Math.max.apply(null,cnt)>=39)warn.push('Cevapların neredeyse hepsi aynı.');if(cnt[2]>19)warn.push('Cevapların pek çoğu “Fark etmez”.');if(x.fast)warn.push('Sorular çok hızlı geçilmiş.');
+ var conf=lead.map(function(i){return wins[i]>=3});
+ var clarity=warn.length||flat?0:conf.every(Boolean)?2:conf.some(Boolean)?1:0;
+ var extra=ord.filter(function(i){return lead.indexOf(i)<0&&wins[i]>=4});
+ return{sums:sums,mean:mean,ord:ord,lead:lead,flat:flat,wins:wins,untried:untried,subs:subs,warn:warn,conf:conf,clarity:clarity,extra:extra,level:sum(x.r)/48}}
+
+function relWord(d){return d>=6?'ortalamanın belirgin üstünde':d>=2?'ortalamanın biraz üstünde':d>-2?'ortalamana yakın':d>-6?'ortalamanın biraz altında':'ortalamanın belirgin altında'}
+function joinTr(n){return n.length<2?n.join(''):n.slice(0,-1).join(', ')+' ve '+n[n.length-1]}
+function headline(c){var n=c.lead.map(function(i){return A[i].name});
+ if(c.flat)return'Şu anda belirgin bir tepe yok: pek çok alana benzer ilgi gösteriyorsun.';
+ if(n.length===1)return'Şu anda en belirgin ilgi alanın: '+n[0]+'.';
+ if(n.length===2)return'Şu anda iki alan öne çıkıyor: '+joinTr(n)+'.';
+ return'Şu anda üç alan birbirine yakın şekilde önde: '+joinTr(n)+'.'}
+function clarityText(c){
+ if(c.warn.length)return'Bu sonuca güvenmeden önce başka bir gün tekrar et.';
+ if(c.flat)return'Henüz belirgin bir yön yok. Bu yaşta çok olağan; farklı alanlardan denemeler yapmak en iyi yol.';
+ return['Belirsiz: iki bölüm farklı yönler gösteriyor. Birlikte konuşun ve birkaç hafta sonra tekrar edin.','Kısmen net: ikinci bölüm bu alanların yalnızca bir kısmını doğruluyor.','Net görünüyor: iki bölüm de aynı yönü gösteriyor.'][c.clarity]}
+
+function hex(c){
+ var cx=180,cy=150,R=92,i,s,pt=function(k,f){var t=(-90+60*k)*Math.PI/180;return[(cx+R*f*Math.cos(t)).toFixed(1),(cy+R*f*Math.sin(t)).toFixed(1)]};
+ var poly=function(f){return[0,1,2,3,4,5].map(function(k){return pt(k,typeof f==='function'?f(k):f).join(',')}).join(' ')};
+ var val=function(k){return .12+.88*(c.sums[k]-8)/32},m=.12+.88*(c.mean-8)/32;
+ s='<svg class="hex" viewBox="0 0 360 300" role="img" aria-label="Altı ilgi alanının karşılaştırması">';
+ [.34,.67,1].forEach(function(f){s+='<polygon class="g" points="'+poly(f)+'"/>'});
+ for(i=0;i<6;i++){var e=pt(i,1);s+='<line class="g" x1="'+cx+'" y1="'+cy+'" x2="'+e[0]+'" y2="'+e[1]+'"/>'}
+ s+='<polygon class="avg" points="'+poly(m)+'"/><polygon class="shape" points="'+poly(val)+'"/>';
+ for(i=0;i<6;i++){var p=pt(i,val(i)),q=pt(i,1.2),ld=!c.flat&&c.lead.indexOf(i)>=0,y=+q[1]+(i===0?-14:i===3?12:-4);
+  s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(ld?6:4)+'" fill="'+A[i].color+'"/><text'+(ld?' class="ld"':'')+' y="'+y+'" text-anchor="'+['middle','start','start','middle','end','end'][i]+'"><tspan x="'+q[0]+'">'+A[i].l[0]+'</tspan><tspan x="'+q[0]+'" dy="14">'+A[i].l[1]+'</tspan></text>'}
+ return s+'</svg>'}
+
+function items(pred){var out=[];A.forEach(function(ar,ai){ar.items.forEach(function(it,k){if(pred(S.r[ai*8+k],S.nt[ai*8+k]))out.push(it[0])})});return out}
+function summary(c,code){var t=['İlgi Pusulası sonucu ('+fmt(S.date)+')',headline(c),clarityText(c),''];
+ c.ord.forEach(function(i){t.push(A[i].name+': '+c.sums[i]+'/40, 2. bölüm '+c.wins[i]+'/5')});
+ var tl=items(function(r,n){return n&&r>=4});if(tl.length)t.push('','Denemek istedikleri: '+tl.join(' '));
+ if(S.meb.length)t.push('','Merak ettiği alanlar: '+S.meb.map(function(i){return D.meb[i][0]}).join(', '));
+ if(S.sub.length)t.push('Sevdiği dersler: '+S.sub.map(function(i){return D.subjects[i]}).join(', '));
+ if(S.free)t.push('Boş zamanında: '+S.free);
+ t.push('',/^http/.test(location.protocol)?'Sonuç: '+location.href.split('#')[0]+'#r='+code:'Sonuç kodu: '+code);return t.join('\n')}
+
+/* screens */
+var V={
+home:function(){return'<header class="hero"><svg viewBox="0 0 56 56" aria-hidden="true"><polygon points="28,4 49,16 49,40 28,52 7,40 7,16" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><polygon points="28,13 41,24 36,41 22,36 15,22" fill="#FFC83D" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg><h1>İlgi Pusulası</h1><p class="lede">Neleri yapmaktan hoşlanacağını keşfet.</p></header>'+
+ '<ul class="plain"><li>Bu bir sınav değil. Doğru ya da yanlış cevap yok.</li><li>Bir şeyi şu an iyi yapabiliyor olman gerekmez. “Bunu yapmak ister miydim?” diye düşün.</li><li>10–12 dakika sürer. Kendi başına, kimse cevaplarına bakmadan yanıtla.</li></ul>'+
+ '<button class="btn go" data-a="start">Başla</button>'+
+ '<details class="adult"><summary>Yetişkinler için bilgi</summary><div><p>Bu sayfa, 12–14 yaşındaki bir çocuğun bugün hangi tür etkinliklere ilgi duyduğunu görmek için hazırlanmış bir keşif aracıdır. Test, yetenek ölçümü ya da okul ve meslek kararı değildir.</p><p>Çocuk tek başına yanıtlasın; cevaplarına bakmayın ve yönlendirmeyin. Sonuç ekranını birlikte okuyun.</p><p>Cevaplar yalnızca bu cihazda, bu sekme açıkken tutulur. Hiçbir yere gönderilmez; ad ya da hesap istenmez. Sonucu yalnızca siz paylaşırsanız başkası görür.</p></div></details>'+
+ '<details class="adult"><summary>Sonuç kodum var</summary><div><p>Daha önce alınmış bir sonuç kodunu ya da bağlantısını yapıştırın.</p><input type="text" id="code" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Sonuç kodu"><p></p><button class="btn" data-a="open">Sonucu aç</button></div></details>'},
+prac:function(){var t=['Dondurma yemek.','Paraşütle atlamak.'][S.pr];
+ return'<div class="top"><span>Deneme '+(S.pr+1)+' / 2</span></div><div class="ask"><p class="q">'+(S.pr?'Daha önce hiç yapmadıysan önce “Bunu hiç denemedim” kutusuna dokun, sonra ne kadar istediğini seç.':'Önce iki deneme. Bunlar sayılmaz. Bunu yapmak ister miydin?')+'</p><p class="s">'+t+'</p></div>'+answers('pans',0,0)},
+q:function(){var id=S.ord[S.i],it=A[id/8|0].items[id%8];t0=Date.now();
+ return'<div class="top"><span>'+(S.i+1)+' / 48</span><div class="bar" aria-hidden="true"><i style="width:'+(S.i/48*100)+'%"></i></div></div><div class="ask"><p class="q">Bunu yapmak ister miydin?</p><p class="s">'+it[0]+'</p></div>'+answers('ans',S.r[id],S.nt[id])+(S.i?'<button class="link" data-a="back">Geri</button>':'')},
+mid:function(){return'<div class="grow"></div><h1>Yarısı bitti</h1><p class="lede">İstersen kısa bir mola ver. Hazır olunca devam et.</p><div class="grow"></div><button class="btn go" data-a="go" data-v="q">Devam et</button>'},
+pintro:function(){return'<div class="grow"></div><h1>İkisinden birini seç</h1><p class="lede">Her ekranda iki iş göreceksin. Bir günlüğüne hangisini yapmak isterdin? Daha çok istediğine dokun.</p><p class="mute">15 soru, yaklaşık 2 dakika.</p><div class="grow"></div><button class="btn go" data-a="go" data-v="pair">Devam et</button>'},
+pair:function(){var k=S.po[S.pi],pr=PAIRS[k],o=S.pf[k]?[pr[1],pr[0]]:pr,txt=function(ai){var other=ai===pr[0]?pr[1]:pr[0];return A[ai].pairs[other<ai?other:other-1]};
+ return'<div class="top"><span>'+(S.pi+1)+' / 15</span><div class="bar" aria-hidden="true"><i style="width:'+(S.pi/15*100)+'%"></i></div></div><div class="ask"><p class="q">Bir günlüğüne hangisini yapmak isterdin?</p></div><div class="ans pair"><button class="btn'+(S.p[k]===o[0]?' sel':'')+'" data-a="pick" data-v="'+o[0]+'">'+txt(o[0])+'</button><p class="or">ya da</p><button class="btn'+(S.p[k]===o[1]?' sel':'')+'" data-a="pick" data-v="'+o[1]+'">'+txt(o[1])+'</button></div>'+(S.pi?'<button class="link" data-a="pback">Geri</button>':'')},
+meb:function(){return'<h2>En çok merak ettiğin 3 alanı seç</h2><p class="mute small" id="cnt">'+S.meb.length+' / 3 seçildi</p><div class="chips">'+D.meb.map(function(m,i){return'<button class="btn" data-a="meb" data-v="'+i+'" aria-pressed="'+(S.meb.indexOf(i)>=0)+'">'+m[0]+'<span>'+m[1]+'</span></button>'}).join('')+'</div><button class="btn go" data-a="go" data-v="extra" id="next"'+(S.meb.length===3?'':' disabled')+'>Devam et</button>'},
+extra:function(){return'<h2>Son iki soru</h2><p>Okulda en sevdiğin dersler hangileri? En çok 3 tane seç.</p><div class="chips two">'+D.subjects.map(function(n,i){return'<button class="btn" data-a="sub" data-v="'+i+'" aria-pressed="'+(S.sub.indexOf(i)>=0)+'">'+n+'</button>'}).join('')+'</div><p><label for="free">Boş zamanında, kimse söylemeden en çok ne yaparsın?</label></p><textarea id="free" maxlength="300" placeholder="İstersen yaz">'+esc(S.free)+'</textarea><p></p><button class="btn go" data-a="done">Sonucu göster</button>'},
+result:function(){
+ var c=compute(S),code=pack(S),h='',i;
+ h+='<h1>Sonucun</h1><p class="mute small">İlgi Pusulası, '+fmt(S.date)+(S.view?' tarihli sonuç, koddan açıldı':'')+'</p>';
+ if(S.view||S.date!==today())h+='<p class="noprint"><button class="btn" data-a="reset">Yeni bir ankete başla</button></p>';
+ if(c.warn.length)h+='<div class="note"><b>Dikkat.</b> '+c.warn.join(' ')+'</div>';
+ h+='<p class="lede">'+headline(c)+'</p><p>'+clarityText(c)+'</p>';
+ if(c.level>=3.8)h+='<p class="mute">Genel olarak pek çok şeye isteklisin; bu yüzden alanlar arasındaki farklara bak.</p>';
+ else if(c.level<=2.6)h+='<p class="mute">Genel olarak seçicisin: az şeye “isterim” dedin. Önemli olan alanlar arasındaki fark.</p>';
+ h+=hex(c)+'<p class="mute small">Sarı şekil senin puanların, kesikli çizgi kendi ortalaman. Şekil hangi köşeye doğru uzuyorsa ilgin o yönde.</p>';
+ if(!c.flat){
+  h+='<h2>Öne çıkan '+(c.lead.length>1?'alanların':'alanın')+'</h2>';
+  c.lead.forEach(function(ai,k){var ar=A[ai],sb=c.subs[ai];
+   h+='<section class="lead" style="--c:'+ar.color+'"><h3>'+ar.name+'</h3><span class="tag'+(c.conf[k]?'':' no')+'">'+(c.conf[k]?'İkinci bölümde de önde':'İkinci bölümde öne çıkmadı')+' ('+c.wins[ai]+'/5)</span><p>'+ar.desc+'</p>'+
+   (sb.focus>=0?'<p><b>Özellikle:</b> '+ar.subs[sb.focus][0]+'.</p>':'')+
+   '<dl><dt>Bakılabilecek meslek alanları</dt><dd>'+ar.fields+'</dd><dt>Örnek meslekler</dt>'+sb.list.map(function(v){return'<dd><b>'+ar.subs[v.si][0]+':</b> '+ar.subs[v.si][1]+'</dd>'}).join('')+
+   '<dt>İlk denemeler</dt><dd><ul class="dots">'+ar.try.map(function(t){return'<li>'+t+'</li>'}).join('')+'</ul></dd></dl></section>'});
+  if(c.lead.length>1){h+='<h2>Alanlar birlikte hangi yönü gösteriyor?</h2><table><tr><th>Birlikte</th><th>Genel yön ve örnek alanlar</th></tr>';
+   var ls=c.lead.slice().sort(function(p,q){return p-q});
+   for(i=0;i<ls.length;i++)for(var j=i+1;j<ls.length;j++){var cb=D.combos[A[ls[i]].id+A[ls[j]].id];h+='<tr><td>'+A[ls[i]].l.join(' ')+' + '+A[ls[j]].l.join(' ')+'</td><td><b>'+cb[0]+'</b><br>'+cb[1]+'</td></tr>'}
+   h+='</table>'}
+ }else{
+  h+='<h2>Şimdi ne yapmalı?</h2><p>Bir alanı seçmeye çalışmayın. En yüksek üç alandan birer deneme yapın ve hangisinin daha çok hoşuna gittiğine bakın:</p><ul class="dots">'+c.ord.slice(0,3).map(function(ai){return'<li><b>'+A[ai].name+':</b> '+A[ai].try[0]+'</li>'}).join('')+'</ul>';
+  var best=Math.max.apply(null,c.wins);if(best>=4)h+='<p>İkinci bölümde en çok seçtiğin: <b>'+joinTr(A.filter(function(_,ai){return c.wins[ai]===best}).map(function(ar){return ar.name}))+'</b>. Buradan başlamak iyi bir fikir olabilir.</p>'}
+ if(c.extra.length&&!c.flat)h+='<p class="note">İkinci bölümde <b>'+joinTr(c.extra.map(function(ai){return A[ai].name}))+'</b> de sık seçildi. Bunu birlikte konuşun.</p>';
+ h+='<h2>Altı alanın tamamı</h2>';
+ c.ord.forEach(function(ai){var d=c.sums[ai]-c.mean,low=d<=-4&&c.untried[ai]>=4;
+  h+='<div class="row" style="--c:'+A[ai].color+'"><div class="n">'+A[ai].name+'<span>'+c.sums[ai]+' / 40</span></div><div class="track"><i style="width:'+((c.sums[ai]-8)/32*100).toFixed(1)+'%"></i><b style="left:'+((c.mean-8)/32*100).toFixed(1)+'%"></b></div><div class="small mute">'+relWord(d)+', ikinci bölümde '+c.wins[ai]+'/5'+(c.untried[ai]?', '+c.untried[ai]+' tanesini hiç denemedin':'')+(low?'. Bu alanı pek tanımıyorsun; düşük puan “sevmiyorum” anlamına gelmeyebilir':'')+'.</div></div>'});
+ h+='<p class="mute small">Dikey çizgi kendi ortalamanı gösterir. 5 puan ve altındaki farklar eşit sayılır.</p>';
+ var tl=items(function(r,n){return n&&r>=4}),ul=items(function(r,n){return n&&r<=2});
+ if(tl.length)h+='<h2>Hiç denemediğin ama istediğin şeyler</h2><p>Bunlar denemeye en uygun adaylar:</p><ul class="dots">'+tl.map(function(t){return'<li>'+t+'</li>'}).join('')+'</ul>';
+ if(ul.length)h+='<h2>Tanımadığın için düşük puan vermiş olabileceklerin</h2><ul class="dots">'+ul.slice(0,8).map(function(t){return'<li>'+t+'</li>'}).join('')+'</ul>';
+ if(S.meb.length||S.sub.length||S.free){h+='<h2>Kendi seçimlerin</h2>';
+  if(S.meb.length){var ok=S.meb.filter(function(mi){return c.lead.some(function(ai){return D.meb[mi][2].indexOf(A[ai].id)>=0})}).length;
+   h+='<p><b>Merak ettiğin alanlar:</b> '+S.meb.map(function(mi){return D.meb[mi][0]}).join(', ')+'.'+(c.flat?'':' '+(ok===S.meb.length?'Hepsi öne çıkan alanlarınla uyumlu.':ok?ok+' tanesi öne çıkan alanlarınla uyumlu; diğerlerini konuşun.':'Bunlar anketten farklı bir yönü gösteriyor; nedenini birlikte konuşun.'))+'</p>'}
+  if(S.sub.length)h+='<p><b>Sevdiğin dersler:</b> '+S.sub.map(function(si){return D.subjects[si]}).join(', ')+'.</p>';
+  if(S.free)h+='<p><b>Boş zamanında:</b> '+esc(S.free)+'</p>'}
+ if(S.prev){var px=unpack(S.prev);if(px){var pc=compute(px),both=c.lead.filter(function(ai){return!c.flat&&!pc.flat&&pc.lead.indexOf(ai)>=0});
+  h+='<h2 id="cmp">Önceki sonuçla karşılaştırma</h2><p class="mute small">Önceki: '+fmt(px.date)+'. Şimdi: '+fmt(S.date)+'.</p><table><tr><th>Alan</th><th>Önceki sıra</th><th>Şimdiki sıra</th></tr>'+c.ord.map(function(ai,k){return'<tr><td>'+A[ai].name+'</td><td>'+(pc.ord.indexOf(ai)+1)+'. ('+pc.sums[ai]+')</td><td>'+(k+1)+'. ('+c.sums[ai]+')</td></tr>'}).join('')+'</table><p>'+(both.length?'İki seferde de önde olan: <b>'+joinTr(both.map(function(ai){return A[ai].name}))+'</b>. Bu yöne daha çok güvenebilirsiniz.':'İki seferde aynı alan önde çıkmadı. İlgiler henüz oturmamış olabilir; denemelere devam edin.')+'</p>'}}
+ h+='<h2>Birlikte konuşmak için</h2><ul class="dots">'+D.talk.map(function(t){return'<li>'+t+'</li>'}).join('')+'</ul>';
+ h+='<h2>Bu sonuç ne anlama gelir, ne gelmez</h2><ul class="dots">'+D.limits.map(function(t){return'<li>'+t+'</li>'}).join('')+'</ul>';
+ h+='<h2>Sonuç kodu</h2><p class="small mute">Bu kodla sonuç başka bir cihazda açılabilir ve bir sonraki seferle karşılaştırılabilir. Kodda ad ya da yazdığın metin yoktur.</p><div class="code" id="rc">'+code+'</div>';
+ h+='<div class="acts noprint"><button class="btn go" data-a="share">Sonucu paylaş</button><button class="btn" data-a="copy">Kodu kopyala</button><button class="btn" data-a="print">Yazdır ya da PDF olarak kaydet</button></div>';
+ h+='<div class="noprint"><h2>Önceki sonuçla karşılaştır</h2><input type="text" id="pc" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Önceki sonuç kodu" placeholder="Önceki sonuç kodu"><p></p><button class="btn" data-a="cmp">Karşılaştır</button><p></p><button class="link" data-a="reset">Baştan başla</button></div>';
+ return h}
+};
+function answers(act,r,nt){var h='<div class="ans"><button class="btn nt" data-a="nt" aria-pressed="'+!!nt+'">Bunu hiç denemedim</button>';for(var v=5;v>=1;v--)h+='<button class="btn'+(r===v?' sel':'')+'" data-a="'+act+'" data-v="'+v+'">'+L[v-1]+'</button>';return h+'</div>'}
+function render(){app.innerHTML=V[S.step]();if(S.step!=='q'&&S.step!=='pair'&&S.step!=='prac')window.scrollTo(0,0)}
+function go(step){S.step=step;save();render();window.scrollTo(0,0)}
+function toast(t){var e=document.createElement('div');e.className='toast noprint';e.setAttribute('role','status');e.textContent=t;document.body.appendChild(e);setTimeout(function(){e.remove()},1800)}
+function copy(t,msg){var done=function(){toast(msg)},fb=function(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){toast('Kopyalanamadı; kodu elle seçin')}ta.remove()};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,fb);else fb()}
+function toggle(list,i,max){var k=list.indexOf(i);if(k>=0)list.splice(k,1);else if(list.length<max)list.push(i);else return false;return true}
+var ntp=0;
+var H={
+start:function(){S=fresh();S.step='prac';ntp=0;save();render()},
+open:function(){var x=unpack(document.getElementById('code').value);if(!x)return toast('Kod geçersiz');S=fresh();for(var k in x)S[k]=x[k];S.view=1;go('result')},
+nt:function(v,b){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);if(S.step==='q'){S.nt[S.ord[S.i]]=on?1:0;save()}else ntp=on},
+pans:function(v,b){if(busy)return;busy=1;b.classList.add('sel');setTimeout(function(){busy=0;ntp=0;if(++S.pr>1){S.step='q'}save();render()},160)},
+ans:function(v,b){if(busy)return;busy=1;var id=S.ord[S.i];S.r[id]=+v;if(!S.ms[id])S.ms[id]=Date.now()-t0;[].forEach.call(app.querySelectorAll('.sel'),function(e){e.classList.remove('sel')});b.classList.add('sel');
+ setTimeout(function(){busy=0;S.i++;if(S.i>=48){var m=S.ms.slice().sort(function(p,q){return p-q});S.fast=(m[23]+m[24])/2<1500?1:0;S.i=47;go('pintro')}else if(S.i===24&&!S.r[S.ord[24]]){go('mid')}else{save();render()}},160)},
+back:function(){if(S.i>0){S.i--;save();render()}},
+pick:function(v,b){if(busy)return;busy=1;S.p[S.po[S.pi]]=+v;[].forEach.call(app.querySelectorAll('.sel'),function(e){e.classList.remove('sel')});b.classList.add('sel');
+ setTimeout(function(){busy=0;if(++S.pi>=15){S.pi=14;go('meb')}else{save();render()}},160)},
+pback:function(){if(S.pi>0){S.pi--;save();render()}},
+meb:function(v,b){if(toggle(S.meb,+v,3))b.setAttribute('aria-pressed',S.meb.indexOf(+v)>=0);else toast('En çok 3 alan seçebilirsin');document.getElementById('next').disabled=S.meb.length!==3;document.getElementById('cnt').textContent=S.meb.length+' / 3 seçildi';save()},
+sub:function(v,b){if(toggle(S.sub,+v,3))b.setAttribute('aria-pressed',S.sub.indexOf(+v)>=0);else toast('En çok 3 ders seçebilirsin');save()},
+go:function(v){go(v)},
+done:function(){S.free=document.getElementById('free').value.trim().slice(0,300);S.date=today();go('result')},
+share:function(){var t=summary(compute(S),pack(S));if(navigator.share)navigator.share({title:'İlgi Pusulası sonucu',text:t}).catch(function(){});else copy(t,'Sonuç metni kopyalandı')},
+copy:function(){copy(pack(S),'Kod kopyalandı')},
+print:function(){window.print()},
+cmp:function(){var v=document.getElementById('pc').value,x=unpack(v);if(!x)return toast('Kod geçersiz');S.prev=v.trim();save();render();var e=document.getElementById('cmp');if(e)e.scrollIntoView()},
+reset:function(){if(S.view||confirm('Tüm cevaplar silinsin ve baştan başlansın mı?')){try{sessionStorage.removeItem(KEY)}catch(e){}history.replaceState(null,'',location.pathname+location.search);S=fresh();render()}}
+};
+app.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(b&&H[b.dataset.a])H[b.dataset.a](b.dataset.v,b)});
+var S,m=/#r=([\w-]+)/.exec(location.hash),hx=m&&unpack(m[1]);
+if(hx){S=fresh();for(var k in hx)S[k]=hx[k];S.view=1;S.step='result'}else S=load()||fresh();
+render();
+})();
+</script>
+</body>
+</html>
