@@ -1,7 +1,7 @@
 # İlgi Pusulası
 12–14 yaşındaki çocukların bugün hangi tür etkinliklere ilgi duyduğunu ve hangi geniş meslek alanlarının keşfetmeye değer olduğunu görmesine yardımcı olan kısa bir anket.
 
-**Aç:** https://cta34.github.io/mey-/
+**Adres:** https://cta34.github.io/mey-/
 
 ## Nasıl çalışır?
 Çocuk anketi telefonda ya da bilgisayarda kendi başına yanıtlar. 10–12 dakika sürer.
